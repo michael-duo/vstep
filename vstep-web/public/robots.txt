@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vstep.michaelit.dev/sitemap-index.xml

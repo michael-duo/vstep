@@ -1,0 +1,29 @@
+---
+title: Từ vựng theo chủ đề
+description: 10 chủ đề từ vựng VSTEP B1 — cụm từ, từ vựng tham khảo và phần nâng cao cho từng chủ đề
+---
+
+import topics from "@data/vocabulary-topics.json";
+
+Mỗi chủ đề có **cụm từ**, **từ vựng tham khảo** và phần **nâng cao** để học thêm. Học lần lượt từ trên xuống.
+
+<table>
+  <thead>
+    <tr>
+      <th>Chủ đề</th>
+      <th>Nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    {topics.map((topic) => (
+      <tr>
+        <td><a href={`/foundation/vocabulary/${topic.slug}/`}>{topic.title}</a></td>
+        <td>{topic.vietnamese}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+:::tip[Học trước]
+Chưa học [Từ vựng vạn năng](/foundation/universal-vocabulary/) thì học trang đó trước — dùng được cho mọi chủ đề.
+:::

@@ -1,59 +1,323 @@
 ---
+import { getCollection } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import vocabularyTopics from '@data/vocabulary-topics.json';
+
+const skills = [
+  {
+    icon: '🎧',
+    name: 'Listening',
+    format: '35 câu trắc nghiệm · 40 phút',
+    links: [
+      { href: '/listening/strategies/', label: 'Chiến lược làm bài' },
+      { href: '/listening/vocabulary/', label: 'Từ vựng & mẹo nghe' },
+    ],
+  },
+  {
+    icon: '📖',
+    name: 'Reading',
+    format: '40 câu trắc nghiệm · 60 phút',
+    links: [
+      { href: '/reading/strategies/', label: 'Chiến lược đọc' },
+      { href: '/reading/vocabulary/', label: 'Từ vựng đọc hiểu' },
+    ],
+  },
+  {
+    icon: '✍️',
+    name: 'Writing',
+    format: '2 bài viết · 60 phút',
+    links: [
+      { href: '/writing/checklist/', label: 'Checklist tối thiểu B1' },
+      { href: '/writing/task-1/informal-letter/', label: 'Task 1: Thư không trang trọng' },
+      { href: '/writing/task-1/formal-letter/', label: 'Task 1: Thư trang trọng' },
+      { href: '/writing/task-2/3-khung/', label: 'Task 2: 3 khung cho mọi dạng đề' },
+      { href: '/writing/sample-answers/', label: 'Bài mẫu có phân tích' },
+    ],
+  },
+  {
+    icon: '🗣️',
+    name: 'Speaking',
+    format: '3 phần, nói với giám khảo · 12 phút',
+    links: [
+      { href: '/speaking/part-1/', label: 'Part 1: Hỏi đáp xã hội' },
+      { href: '/speaking/part-2/', label: 'Part 2: Thảo luận tình huống' },
+      { href: '/speaking/part-3/', label: 'Part 3: Trình bày quan điểm' },
+      { href: '/speaking/sample-answers/', label: 'Bài mẫu có phân tích' },
+    ],
+  },
+];
+
+const foundations = [
+  { href: '/foundation/basic-grammar/', label: 'Ngữ pháp căn bản' },
+  { href: '/foundation/universal-structures/', label: 'Cấu trúc vạn năng' },
+  { href: '/foundation/universal-phrases/', label: 'Cụm từ vạn năng' },
+  { href: '/foundation/universal-vocabulary/', label: 'Từ vựng vạn năng' },
+];
+
+const lastReview = [
+  { href: '/reference/quick-check/', label: 'Quick Check: tất cả template' },
+  { href: '/reference/smart-template/', label: 'Smart Template: đơn giản, dễ nhớ' },
+  { href: '/checklist/', label: 'Checklist trước ngày thi' },
+];
+
+const tests = (await getCollection('docs', ({ id }) => id.startsWith('practice-tests/de-'))).sort(
+  (a, b) => a.id.localeCompare(b.id)
+);
 ---
 
-<StarlightPage frontmatter={{ title: 'Ôn thi VSTEP B1', template: 'splash' }}>
-  <div class="mx-auto max-w-4xl px-4 py-8">
-    <div class="mb-8 text-center">
-      <h1 class="mb-4 text-4xl font-bold">Ôn thi VSTEP B1</h1>
-      <p class="text-lg text-gray-600 dark:text-gray-300">
-        Tài liệu tự ôn thi VSTEP B1 cho sinh viên đại học.<br />
-        Từ con số 0 đến đạt điểm B1 — có lộ trình, có chiến lược, có bài mẫu.
+<StarlightPage
+  frontmatter={{
+    title: 'Ôn thi VSTEP B1',
+    description:
+      'Tài liệu tự ôn thi VSTEP B1 cho sinh viên đại học: lộ trình, chiến lược 4 kỹ năng, từ vựng theo chủ đề, bài mẫu và 20 đề thi thật có hướng dẫn giải.',
+    template: 'splash',
+    head: [{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } }],
+    hero: {
+      tagline:
+        'Tài liệu tự ôn thi VSTEP B1 cho sinh viên đại học. Từ con số 0 đến đạt điểm B1: có lộ trình, có chiến lược, có bài mẫu.',
+      actions: [
+        { text: 'Bắt đầu từ đây', link: '/getting-started/what-is-vstep/', icon: 'right-arrow' },
+        { text: 'Xem lộ trình ôn thi', link: '/getting-started/study-roadmap/', variant: 'secondary' },
+      ],
+    },
+  }}
+>
+  <div class="home not-content">
+    <section>
+      <h2>4 kỹ năng trong đề thi</h2>
+      <p class="lead">
+        Mỗi kỹ năng chiếm 25% tổng điểm. Chỉ cần trung bình đủ <strong>4.0 điểm</strong> là đạt B1.
+        <a href="/getting-started/exam-structure/">Xem cấu trúc đề chi tiết</a>
       </p>
-      <a
-        href="/getting-started/what-is-vstep/"
-        class="mt-4 inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
-      >
-        Bắt đầu từ đây →
-      </a>
-    </div>
+      <div class="skills">
+        {
+          skills.map((skill) => (
+            <div class="card">
+              <h3>
+                <span aria-hidden="true">{skill.icon}</span> {skill.name}
+              </h3>
+              <p class="format">{skill.format}</p>
+              <ul class="links">
+                {skill.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <a href="/getting-started/exam-structure/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">🎧</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Listening</h2>
-        <p class="text-sm text-gray-500">Chiến lược nghe, từ vựng, mẹo làm bài</p>
-      </a>
+    <section>
+      <h2>Nền tảng và từ vựng</h2>
+      <p class="lead">Học phần vạn năng trước, dùng được cho mọi chủ đề.</p>
+      <ul class="tiles">
+        {
+          foundations.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <h3 class="sub"><a href="/foundation/vocabulary/">Từ vựng theo chủ đề</a></h3>
+      <ul class="topics">
+        {
+          vocabularyTopics.map((topic) => (
+            <li>
+              <a href={`/foundation/vocabulary/${topic.slug}/`}>
+                <strong>{topic.title}</strong>
+                <span>{topic.vietnamese}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-      <a href="/getting-started/exam-structure/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">📖</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Reading</h2>
-        <p class="text-sm text-gray-500">Chiến lược đọc, từ vựng, quản lý thời gian</p>
-      </a>
+    <section>
+      <h2>{tests.length} đề thi thật, có hướng dẫn giải</h2>
+      <p class="lead">
+        Đề Speaking và Writing năm 2019–2021.
+        <a href="/practice-tests/">Xem chủ đề từng đề</a> hoặc
+        <a href="/practice-tests/how-to-practice/">cách luyện đề</a>
+      </p>
+      <ul class="tests">
+        {
+          tests.map((test, index) => (
+            <li>
+              <a href={`/${test.id}/`} aria-label={test.data.title}>
+                Đề {index + 1}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-      <a href="/getting-started/exam-structure/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">🗣️</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Speaking</h2>
-        <p class="text-sm text-gray-500">Templates, bài mẫu, chủ đề hay gặp</p>
-      </a>
-
-      <a href="/writing/checklist/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">✍️</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Writing</h2>
-        <p class="text-sm text-gray-500">Viết thư, viết luận, checklist đạt B1</p>
-      </a>
-
-      <a href="/foundation/vocabulary/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">📚</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Từ vựng</h2>
-        <p class="text-sm text-gray-500">15-20 chủ đề, từ nối, cấu trúc câu</p>
-      </a>
-
-      <a href="/practice-tests/" class="group rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-lg dark:border-gray-700">
-        <div class="mb-2 text-2xl">📝</div>
-        <h2 class="mb-1 text-xl font-bold group-hover:text-blue-600">Đề thi thử</h2>
-        <p class="text-sm text-gray-500">20 đề thi thật + hướng dẫn luyện đề</p>
-      </a>
-    </div>
+    <section>
+      <h2>Sắp đến ngày thi</h2>
+      <ul class="tiles">
+        {
+          lastReview.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </StarlightPage>
+
+<style>
+  .home {
+    display: grid;
+    gap: 3.5rem;
+    padding-block: 1rem 3rem;
+  }
+
+  h2 {
+    font-size: var(--sl-text-h3);
+    line-height: var(--sl-line-height-headings);
+    color: var(--sl-color-white);
+  }
+
+  h3 {
+    font-size: var(--sl-text-h4);
+    line-height: var(--sl-line-height-headings);
+    color: var(--sl-color-white);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: var(--sl-color-text-accent);
+  }
+
+  .lead {
+    margin-block: 0.5rem 1.25rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .lead a {
+    text-underline-offset: 0.2em;
+  }
+
+  .skills {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .card {
+    padding: 1.25rem 1.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+  }
+
+  .format {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .links {
+    margin-top: 0.75rem;
+  }
+
+  .links li + li {
+    border-top: 1px solid var(--sl-color-gray-6);
+  }
+
+  .links a {
+    display: block;
+    padding-block: 0.625rem;
+    text-decoration: none;
+  }
+
+  .tiles,
+  .topics,
+  .tests {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  h2 + .tiles {
+    margin-top: 1rem;
+  }
+
+  .sub {
+    margin-block: 1.75rem 0.75rem;
+  }
+
+  .topics {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+
+  .tests {
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  }
+
+  .tiles a,
+  .topics a,
+  .tests a {
+    display: block;
+    height: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
+
+  .topics strong,
+  .topics span {
+    display: block;
+  }
+
+  .topics span {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .tests a {
+    padding-inline: 0.25rem;
+    text-align: center;
+  }
+
+  .links a:hover,
+  .sub a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .sub a {
+    text-decoration: none;
+  }
+
+  .tiles a:hover,
+  .topics a:hover,
+  .tests a:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+
+  @media (min-width: 50rem) {
+    .topics {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .tests {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+</style>

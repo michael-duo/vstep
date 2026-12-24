@@ -7,16 +7,35 @@ import path from "path";
 import react from "@astrojs/react";
 import rehypeMermaid from "rehype-mermaid";
 
+const site = "https://vstep.michaelit.dev";
+
 export default defineConfig({
+  site,
   integrations: [
     starlight({
       title: "VSTEP Ms.Hoa",
+      disable404Route: true,
       locales: {
         root: {
           label: "Tiếng Việt",
           lang: "vi",
         },
       },
+      head: [
+        {
+          tag: "meta",
+          attrs: { property: "og:image", content: `${site}/og-image.png` },
+        },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "VSTEP Ms.Hoa — Ôn thi VSTEP B1",
+          },
+        },
+      ],
       customCss: ["./src/styles/global.css"],
       sidebar: [
         {
@@ -57,6 +76,10 @@ export default defineConfig({
             {
               label: "Từ vựng theo chủ đề",
               items: [
+                {
+                  slug: "foundation/vocabulary",
+                  label: "Tổng quan 10 chủ đề",
+                },
                 {
                   slug: "foundation/vocabulary/hobbies",
                   label: "Hobbies / Interests",
