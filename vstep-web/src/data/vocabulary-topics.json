@@ -1,0 +1,12 @@
+[
+  { "slug": "hobbies", "title": "Hobbies / Interests", "vietnamese": "Sở thích" },
+  { "slug": "education", "title": "Education / Study", "vietnamese": "Giáo dục, học tập" },
+  { "slug": "jobs", "title": "Jobs", "vietnamese": "Công việc" },
+  { "slug": "health", "title": "Health", "vietnamese": "Sức khỏe" },
+  { "slug": "transportation", "title": "Transportation", "vietnamese": "Giao thông" },
+  { "slug": "environment", "title": "Environment", "vietnamese": "Môi trường" },
+  { "slug": "technology", "title": "Technology", "vietnamese": "Công nghệ" },
+  { "slug": "travel", "title": "Travel / Holiday", "vietnamese": "Du lịch, kỳ nghỉ, lễ hội" },
+  { "slug": "places", "title": "Places", "vietnamese": "Nơi chốn (nâng cao)" },
+  { "slug": "crime", "title": "Crime", "vietnamese": "Tội phạm (nâng cao)" }
+]
